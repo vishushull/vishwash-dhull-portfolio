@@ -1,0 +1,23 @@
+{
+  "name": "primary",
+  "version": "1.0.0",
+  "description": "Personal single-page portfolio for **Vishwash Dhull**, Senior Accounts Receivable (AR) Executive specializing in **UB-04 Institutional Billing**, **eClinicalWorks (eCW)**, **TriZetto Clearinghouse Rejections**, **Authorization & Policy Termination Denials**, and **Self-Service Payer Portal Benefit Verification**.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vishushull/vishwash-dhull-portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/vishushull/vishwash-dhull-portfolio/issues"
+  },
+  "homepage": "https://github.com/vishushull/vishwash-dhull-portfolio#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
