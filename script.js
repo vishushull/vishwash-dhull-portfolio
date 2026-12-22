@@ -1,269 +1,251 @@
-// Vishwash Dhull Multi-Page Portfolio Interactivity
-// Theme Toggle, Mobile Drawer, Interactive UB-04 Inspector, Denial Playbook, Competency Filter, Copy & Mailto
+// Vishwash Dhull — Swiss-Editorial RCM Portfolio Interactivity
 
 (function () {
-  const root = document.documentElement;
-  const themeToggle = document.getElementById("themeToggle");
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
   const yearEl = document.getElementById("year");
-
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // Persist theme preference (defaults to Clean Executive Light mode)
-  const savedTheme = localStorage.getItem("vd-portfolio-theme-v2");
-  if (savedTheme === "dark" || savedTheme === "light") {
-    root.setAttribute("data-theme", savedTheme);
-  } else {
-    root.setAttribute("data-theme", "light");
-  }
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const current = root.getAttribute("data-theme") || "light";
-      const next = current === "light" ? "dark" : "light";
-      root.setAttribute("data-theme", next);
-      localStorage.setItem("vd-portfolio-theme-v2", next);
-    });
-  }
-
-  // Mobile navigation drawer
+  // Mobile Menu Drawer
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
   if (menuToggle && navLinks) {
     menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
     });
-
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
         navLinks.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
       });
     });
   }
 
-  // Inject top scroll-progress bar & navbar elevation on scroll
-  const navbar = document.querySelector(".navbar");
-  let progressBar = null;
-  if (navbar) {
-    progressBar = document.createElement("div");
-    progressBar.className = "scroll-progress";
-    navbar.appendChild(progressBar);
+  // Unified RCM Command Workbench Data (UB-04 & eCW + Denials & TriZetto)
+  const workbenchData = {
+    ub04: [
+      {
+        idx: "FL 4",
+        label: "Type of Bill (TOB)",
+        code: "UB-04 • FORM LOCATOR 4",
+        title: "Type of Bill (TOB) & Frequency Validation",
+        desc: "Verifies facility type, bill classification, and claim frequency digit before 837I submission inside eClinicalWorks (eCW).",
+        checks: [
+          "Confirm 4-digit Type of Bill accurately reflects inpatient, outpatient, or ASC facility setting.",
+          "Apply frequency digits accurately (7 = Replacement/Corrected Claim, 8 = Void/Cancel) during reprocessing.",
+          "Cross-check Statement Covers Period (FL 6) and Discharge Status (FL 17) to eliminate front-end payer edits."
+        ]
+      },
+      {
+        idx: "FL 42–47",
+        label: "Revenue & HCPCS",
+        code: "UB-04 • FORM LOCATORS 42–47",
+        title: "Revenue Codes, HCPCS/CPT & Unit Alignment",
+        desc: "Audits facility revenue codes alongside CPT/HCPCS procedures, surgical modifiers, and contractual charge units.",
+        checks: [
+          "Validate Revenue Code (FL 42) pairing with corresponding CPT/HCPCS codes (FL 44) and service dates (FL 45).",
+          "Verify ASC & surgical modifiers (59, RT/LT, 73/74) and NCCI bundling rules prior to claim transmission.",
+          "Confirm service units (FL 46) and total charges (FL 47) reconcile cleanly with payer fee schedules."
+        ]
+      },
+      {
+        idx: "FL 67",
+        label: "ICD-10 & Pointers",
+        code: "UB-04 • FORM LOCATORS 67–70",
+        title: "ICD-10 Principal & Secondary Diagnosis Pointers",
+        desc: "Ensures clinical diagnosis coding supports medical necessity and institutional payer coverage policies.",
+        checks: [
+          "Verify Principal Diagnosis (FL 67) and secondary diagnosis codes (FL 67A–Q) match clinical documentation and op notes.",
+          "Validate Present on Admission (POA) indicators and Admitting Diagnosis (FL 69) where required by Medicare/WPS.",
+          "Audit medical necessity alignment to prevent CO-50 / CO-167 denials before claim release."
+        ]
+      },
+      {
+        idx: "FL 80/81",
+        label: "Remarks & Codes",
+        code: "UB-04 • FL 39–41 & 80–81",
+        title: "Value, Condition, Occurrence Codes & Remarks",
+        desc: "Audits institutional supplemental locators required for Medicare, COB, and complex surgical/facility billing.",
+        checks: [
+          "Confirm Occurrence Codes (FL 31–34), Value Codes (FL 39–41), and Condition Codes (FL 18–28) are populated accurately.",
+          "Check Attending/Operating Provider NPIs (FL 76–77) and Taxonomy details against payer enrollment records.",
+          "Populate Remarks (FL 80) and Code-Code fields (FL 81) for secondary COB, prior auth numbers, or appeal context."
+        ]
+      },
+      {
+        idx: "eCW",
+        label: "Direct 837I Scrub",
+        code: "ECLINICALWORKS (ECW) • 837I",
+        title: "Direct eCW Institutional Billing & Clean Claim Release",
+        desc: "Executes end-to-end facility claim generation, scrubbing, and electronic transmission directly inside eClinicalWorks.",
+        checks: [
+          "Generate and scrub institutional 837I claims in eCW prior to batch release to maximize first-pass acceptance.",
+          "Reconcile WPS/Medicare & commercial EOBs/835 ERAs for cash posting and contractual fee schedule accuracy.",
+          "Route secondary/tertiary Coordination of Benefits (COB) claims promptly upon primary adjudication."
+        ]
+      }
+    ],
+    denials: [
+      {
+        idx: "CO-197",
+        label: "Auth Denials",
+        code: "CO-197 • PRIOR AUTHORIZATION",
+        title: "Authorization (Auth) Denial Investigation & Overturn",
+        desc: "Structured verification of pre-certification/authorization requirements, approved CPT units, and date spans.",
+        checks: [
+          "Cross-check approved authorization numbers against billed CPT/HCPCS codes, rendering NPI, and Date of Service (DOS).",
+          "Confirm independently via payer portals whether prior auth was required under the patient’s specific plan benefits.",
+          "Coordinate retro-authorization requests, auth corrections on UB-04/CMS-1500, or formal appeals with clinical notes."
+        ]
+      },
+      {
+        idx: "CO-27",
+        label: "Policy Termination",
+        code: "CO-27 • COVERAGE TERMINATED",
+        title: "Policy Terminated / Inactive Coverage Resolution",
+        desc: "Audits coverage effective and termination dates via payer portals to rescue revenue on termed-policy denials.",
+        checks: [
+          "Verify exact policy effective and termination dates on WPS/Medicare and commercial portals against the DOS.",
+          "Check for active secondary, replacement, or employer group policy coverage and update Coordination of Benefits (COB).",
+          "Submit corrected claims to active payers or escalate confirmed post-term coverage cleanly with audit notes."
+        ]
+      },
+      {
+        idx: "TriZetto",
+        label: "Clearinghouse Rejections",
+        code: "TRIZETTO • 277CA / 999 EDITS",
+        title: "Clearinghouse Rejection Triage via TriZetto & eCW",
+        desc: "Eliminates revenue delays caused by clearinghouse scrubbing failures and payer front-end rejections.",
+        checks: [
+          "Audit daily TriZetto rejection queues (277CA/999) for invalid TOB, subscriber ID, NPI/taxonomy, or diagnosis edits.",
+          "Correct claim data inside eClinicalWorks (eCW) and retransmit clean 837I/837P batches within SLA targets.",
+          "Track recurring rejection patterns by payer to prevent repeat front-end edits."
+        ]
+      },
+      {
+        idx: "PORTAL",
+        label: "Benefit Verification",
+        code: "SELF-SERVICE • PAYER PORTALS",
+        title: "Independent Portal Benefit & Eligibility Verification",
+        desc: "Independently verifies patient coverage and out-of-pocket benefit structures directly on payer portals.",
+        checks: [
+          "Verify active policy status, effective/term dates, plan type (HMO/PPO/Medicare), and COB primacy via portals.",
+          "Check remaining annual deductible, copay, coinsurance percentage, and out-of-pocket maximums.",
+          "Confirm prior authorization rules and facility/ASC benefit coverage before claim adjudication."
+        ]
+      },
+      {
+        idx: "APPEALS",
+        label: "Medical Necessity & EOB",
+        code: "CO-50 / CO-29 • APPEALS & 835",
+        title: "Clinical Appeals, NCCI Edits & Contractual Variance",
+        desc: "Prepares appeal packages with operative notes and audits payer remittance against contractual allowables.",
+        checks: [
+          "Compile operative notes, medical records, and proof of timely filing (clearinghouse logs) for formal payer appeals.",
+          "Audit EOB/835 ERA payments against contractual allowables to dispute underpayments and improper NCCI bundling.",
+          "Maintain Excel VLOOKUP & aging trackers to drive down 60/90/120+ day AR balances."
+        ]
+      }
+    ]
+  };
+
+  let currentMode = "ub04";
+  let currentIndex = 0;
+
+  const modeBtns = document.querySelectorAll(".mode-btn");
+  const wbTabs = document.getElementById("wbTabs");
+  const wbStage = document.getElementById("wbStage");
+  const wbCode = document.getElementById("wbCode");
+  const wbTitle = document.getElementById("wbTitle");
+  const wbDesc = document.getElementById("wbDesc");
+  const wbChecks = document.getElementById("wbChecks");
+
+  function renderWorkbenchStage(animate = true) {
+    const items = workbenchData[currentMode];
+    const item = items[currentIndex] || items[0];
+    if (!item) return;
+
+    if (wbCode) wbCode.textContent = item.code;
+    if (wbTitle) wbTitle.textContent = item.title;
+    if (wbDesc) wbDesc.textContent = item.desc;
+    if (wbChecks) {
+      wbChecks.innerHTML = item.checks.map((c) => `<li>${c}</li>`).join("");
+    }
+
+    if (animate && wbStage) {
+      wbStage.classList.remove("stage-anim");
+      void wbStage.offsetWidth;
+      wbStage.classList.add("stage-anim");
+    }
   }
 
-  // Hero staggered entrance classes
-  const heroSelectors = [
-    ".hero-content .status-pill",
-    ".hero-content h1",
-    ".hero-content .hero-subtitle",
-    ".hero-content .hero-cta",
-    ".hero-content .hero-meta"
-  ];
-  heroSelectors.forEach((sel, idx) => {
-    const el = document.querySelector(sel);
-    if (el) el.classList.add("hero-anim", `hero-anim-${idx + 1}`);
-  });
-  const heroCard = document.querySelector(".hero-card");
-  if (heroCard) heroCard.classList.add("hero-card-anim");
+  function renderWorkbenchTabs() {
+    if (!wbTabs) return;
+    const items = workbenchData[currentMode];
+    wbTabs.innerHTML = items
+      .map(
+        (item, idx) => `
+      <button class="wb-tab ${idx === currentIndex ? "active" : ""}" type="button" data-idx="${idx}" role="tab" aria-selected="${idx === currentIndex}">
+        <span class="wb-idx">${item.idx}</span>
+        <span>${item.label}</span>
+      </button>`
+      )
+      .join("");
 
-  // Generic tab-inspector initializer (supports UB-04 Inspector & Denial Playbook)
-  function initTabInspector(tabSelector, dataMap, badgeId, titleId, descId, checksId) {
-    const tabs = document.querySelectorAll(tabSelector);
-    if (!tabs.length) return;
-
-    const badgeEl = document.getElementById(badgeId);
-    const titleEl = document.getElementById(titleId);
-    const descEl = document.getElementById(descId);
-    const checksEl = document.getElementById(checksId);
-
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const key = tab.getAttribute("data-tab");
-        const item = dataMap[key];
-        if (!item) return;
-
-        tabs.forEach((t) => {
-          t.classList.remove("active");
-          t.setAttribute("aria-selected", "false");
+    wbTabs.querySelectorAll(".wb-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentIndex = Number(btn.getAttribute("data-idx"));
+        wbTabs.querySelectorAll(".wb-tab").forEach((b, i) => {
+          b.classList.toggle("active", i === currentIndex);
+          b.setAttribute("aria-selected", String(i === currentIndex));
         });
-        tab.classList.add("active");
-        tab.setAttribute("aria-selected", "true");
-
-        if (badgeEl) badgeEl.textContent = item.badge;
-        if (titleEl) titleEl.textContent = item.title;
-        if (descEl) descEl.textContent = item.desc;
-        if (checksEl) {
-          checksEl.innerHTML = item.checks.map((c) => `<li>${c}</li>`).join("");
-        }
-
-        const panel = badgeEl ? badgeEl.closest(".inspector-panel") : null;
-        if (panel) {
-          panel.classList.remove("panel-animate");
-          void panel.offsetWidth;
-          panel.classList.add("panel-animate");
-        }
+        renderWorkbenchStage(true);
       });
     });
   }
 
-  // UB-04, eCW & TriZetto Inspector Data
-  const ub04Data = {
-    fl4: {
-      badge: "UB-04 Form Locator 4",
-      title: "Type of Bill (TOB) & Frequency Validation",
-      desc: "Verifies facility type, bill classification, and claim frequency digit before 837I submission inside eClinicalWorks (eCW).",
-      checks: [
-        "Confirm 4-digit Type of Bill accurately reflects inpatient, outpatient, or ASC facility setting.",
-        "Apply frequency digits accurately (7 = Replacement/Corrected Claim, 8 = Void/Cancel) during reprocessing.",
-        "Cross-check Statement Covers Period (FL 6) and Discharge Status (FL 17) to eliminate front-end payer edits."
-      ]
-    },
-    fl42: {
-      badge: "UB-04 Form Locators 42–47",
-      title: "Revenue Codes, HCPCS/CPT & Unit Alignment",
-      desc: "Audits facility revenue codes alongside CPT/HCPCS procedures, surgical modifiers, and contractual charge units.",
-      checks: [
-        "Validate Revenue Code (FL 42) pairing with corresponding CPT/HCPCS procedure codes (FL 44) and service dates (FL 45).",
-        "Verify ASC & surgical modifiers (59, RT/LT, 73/74) and NCCI bundling rules prior to transmission.",
-        "Confirm service units (FL 46) and total charges (FL 47) reconcile cleanly with payer fee schedules."
-      ]
-    },
-    fl67: {
-      badge: "UB-04 Form Locators 67–70",
-      title: "ICD-10 Principal & Secondary Diagnosis Pointers",
-      desc: "Ensures clinical diagnosis coding supports medical necessity and institutional payer coverage policies.",
-      checks: [
-        "Verify Principal Diagnosis (FL 67) and secondary diagnosis codes (FL 67A–Q) match clinical documentation and operative notes.",
-        "Validate Present on Admission (POA) indicators and Admitting Diagnosis (FL 69) where required by Medicare/WPS.",
-        "Audit medical necessity alignment to prevent CO-50 / CO-167 denials before claim release."
-      ]
-    },
-    fl80: {
-      badge: "UB-04 Form Locators 39–41 & 80–81",
-      title: "Value, Condition, Occurrence Codes & Remarks",
-      desc: "Audits institutional supplemental locators required for Medicare, COB, and complex surgical/facility billing.",
-      checks: [
-        "Confirm Occurrence Codes (FL 31–34), Value Codes (FL 39–41), and Condition Codes (FL 18–28) are populated accurately.",
-        "Check Attending/Operating Provider NPIs (FL 76–77) and Taxonomy details against payer enrollment records.",
-        "Populate Remarks (FL 80) and Code-Code fields (FL 81) for secondary COB, prior auth numbers, or appeal context."
-      ]
-    },
-    trizetto: {
-      badge: "TriZetto & eCW Clearinghouse Ops",
-      title: "TriZetto Rejection Triage & 837I Clean Claim Release",
-      desc: "Monitors clearinghouse and payer edit reports across TriZetto and eClinicalWorks (eCW) to fix front-end rejections fast.",
-      checks: [
-        "Work TriZetto clearinghouse rejection queues and 277CA/999 acknowledgement edits to resolve demographic, subscriber ID, NPI, and UB-04 locator errors.",
-        "Scrub institutional 837I claims in eCW prior to transmission to maximize first-pass acceptance.",
-        "Resubmit corrected claims within strict turnaround SLAs and verify active benefits via payer portals."
-      ]
-    }
-  };
-
-  // Denial & Benefit Verification Playbook Data (expertise.html)
-  const denialPlaybookData = {
-    auth: {
-      badge: "CO-197 • Prior Authorization Denials",
-      title: "Authorization (Auth) Denial Investigation & Overturn",
-      desc: "Structured verification of pre-certification/authorization requirements, approved CPT units, and date spans.",
-      checks: [
-        "Cross-check approved authorization numbers against billed CPT/HCPCS codes, rendering provider NPI, and Date of Service (DOS).",
-        "Confirm via payer portals whether the service required prior auth under the patient’s specific plan benefits.",
-        "Coordinate retro-authorization requests, auth number corrections on UB-04/CMS-1500, or formal appeals with clinical notes."
-      ]
-    },
-    policy: {
-      badge: "CO-27 • Policy Termination Denials",
-      title: "Policy Terminated / Inactive Coverage Resolution",
-      desc: "Audits coverage effective and termination dates via payer portals to rescue revenue on termed-policy denials.",
-      checks: [
-        "Verify exact policy effective and termination dates on WPS/Medicare and commercial payer portals against the DOS.",
-        "Check for active secondary, replacement, or employer group policy coverage and update Coordination of Benefits (COB).",
-        "Submit corrected claims to active payers or escalate confirmed post-term coverage to patient billing per protocol."
-      ]
-    },
-    trizettoDenial: {
-      badge: "TriZetto • Front-End & Payer Rejections",
-      title: "Clearinghouse Rejection Resolution via TriZetto",
-      desc: "Eliminates revenue delays caused by clearinghouse scrubbing failures and payer front-end rejections.",
-      checks: [
-        "Audit daily TriZetto rejection reports (277CA/999) for invalid TOB, missing subscriber details, NPI/taxonomy mismatches, or diagnosis pointer edits.",
-        "Correct claim data inside eClinicalWorks (eCW) and retransmit clean 837I/837P batches within SLA targets.",
-        "Track recurring rejection patterns by payer to prevent repeat front-end edits."
-      ]
-    },
-    benefits: {
-      badge: "Self-Service Payer Portals",
-      title: "End-to-End Benefit & Eligibility Verification",
-      desc: "Independently verifies patient coverage and out-of-pocket benefit structures directly on payer portals.",
-      checks: [
-        "Verify active policy status, effective/term dates, plan type (HMO/PPO/Medicare/Medicaid), and COB primacy via portals.",
-        "Check remaining annual deductible, copay, coinsurance percentage, and out-of-pocket maximums.",
-        "Confirm prior authorization rules, referral requirements, and facility/ASC benefit coverage before claim adjudication."
-      ]
-    },
-    appeals: {
-      badge: "CO-50 / CO-29 • Appeals & Variance",
-      title: "Medical Necessity, Timely Filing & Contractual Audits",
-      desc: "Prepares clinical appeal packages and audits payer remittance against contractual fee schedules.",
-      checks: [
-        "Compile operative notes, medical records, and proof of timely filing (clearinghouse acceptance logs) for formal payer appeals.",
-        "Audit EOB/835 ERA payments against contractual allowables to dispute underpayments and improper NCCI bundling.",
-        "Track appeal follow-ups in Excel aging trackers to drive down 60/90/120+ day AR balances."
-      ]
-    }
-  };
-
-  initTabInspector("[data-inspector='ub04'] .insp-tab", ub04Data, "inspBadge", "inspTitle", "inspDesc", "inspChecks");
-  initTabInspector("[data-inspector='denials'] .insp-tab", denialPlaybookData, "denialBadge", "denialTitle", "denialDesc", "denialChecks");
-
-  // Competency category filter
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const compCards = document.querySelectorAll(".comp-card");
-
-  filterButtons.forEach((btn) => {
+  modeBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-filter");
+      const mode = btn.getAttribute("data-mode");
+      if (!workbenchData[mode] || mode === currentMode) return;
+      currentMode = mode;
+      currentIndex = 0;
 
-      filterButtons.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
+      modeBtns.forEach((b) => {
+        const active = b.getAttribute("data-mode") === currentMode;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
       });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
 
-      compCards.forEach((card) => {
-        const category = card.getAttribute("data-category");
-        card.classList.toggle("hidden", target !== "all" && category !== target);
-      });
+      renderWorkbenchTabs();
+      renderWorkbenchStage(true);
     });
   });
 
-  // Active nav link highlight, scroll progress bar & navbar shadow on scroll
+  renderWorkbenchTabs();
+  renderWorkbenchStage(false);
+
+  // Scroll Progress Bar & Active Nav Highlight
+  const progressBar = document.getElementById("scrollProgress");
   const sections = document.querySelectorAll("main section[id]");
-  const navAnchors = document.querySelectorAll(".nav-links a[href^='#']");
+  const navAnchors = document.querySelectorAll(".nav a[href^='#']");
 
   const handleScroll = () => {
-    if (navbar) {
-      navbar.classList.toggle("scrolled", window.scrollY > 18);
-    }
     if (progressBar) {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
       progressBar.style.width = `${pct.toFixed(1)}%`;
     }
+
     if (sections.length && navAnchors.length) {
       let currentId = "";
-      const scrollPos = window.scrollY + 130;
-
+      const pos = window.scrollY + 140;
       sections.forEach((sec) => {
-        if (scrollPos >= sec.offsetTop) {
+        if (pos >= sec.offsetTop) {
           currentId = sec.getAttribute("id");
         }
       });
-
       navAnchors.forEach((a) => {
         a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
       });
@@ -273,51 +255,57 @@
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
 
-  // Staggered scroll-reveal animation for grids, pipelines & cards
-  const staggerGroups = [
-    ".rcm-pipeline .pipe-step",
-    ".benefit-grid .benefit-card",
-    ".competency-grid .comp-card",
-    ".case-grid .case-card",
-    ".contact-cards > *"
+  // Staggered Scroll Reveal
+  const staggerSelectors = [
+    ".day1-ledger .ledger-item",
+    ".benefit-rows .b-row",
+    ".exp-stream .role-block"
   ];
-
-  staggerGroups.forEach((sel) => {
+  staggerSelectors.forEach((sel) => {
     document.querySelectorAll(sel).forEach((el, idx) => {
-      el.style.setProperty("--reveal-delay", `${Math.min(idx, 5) * 75}ms`);
+      el.style.setProperty("--delay", `${Math.min(idx, 4) * 65}ms`);
     });
   });
 
-  const revealTargets = document.querySelectorAll(
-    ".pipe-step, .manager-card, .inspector-shell, .benefit-card, .comp-card, .timeline-card, .case-card, .info-panel, .contact-card, .contact-portrait-card, .contact-form"
-  );
+  const revealEls = document.querySelectorAll(".reveal");
+  const revealVisible = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    revealEls.forEach((el) => {
+      if (!el.classList.contains("in-view")) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh - 20) {
+          el.classList.add("in-view");
+        }
+      }
+    });
+  };
 
-  if ("IntersectionObserver" in window && revealTargets.length) {
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
+  if ("IntersectionObserver" in window && revealEls.length) {
+    const obs = new IntersectionObserver(
+      (entries, observer) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("in-view");
-            obs.unobserve(entry.target);
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.04, rootMargin: "0px 0px -10px 0px" }
     );
-
-    revealTargets.forEach((el) => {
-      el.classList.add("reveal");
-      observer.observe(el);
-    });
+    revealEls.forEach((el) => obs.observe(el));
+    window.addEventListener("scroll", revealVisible, { passive: true });
+    revealVisible();
+  } else {
+    revealEls.forEach((el) => el.classList.add("in-view"));
   }
 
-  // Quick Copy buttons for email & phone
-  document.querySelectorAll(".copy-btn").forEach((btn) => {
+  // Copy Email / Phone Buttons
+  document.querySelectorAll(".copy-pill").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const text = btn.getAttribute("data-copy");
-      if (!text) return;
+      const val = btn.getAttribute("data-copy");
+      if (!val) return;
       try {
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(val);
         const orig = btn.textContent;
         btn.textContent = "Copied!";
         setTimeout(() => {
@@ -329,10 +317,9 @@
     });
   });
 
-  // Contact form -> mailto handoff
+  // Inquiry Form -> Mailto
   const contactForm = document.getElementById("contactForm");
   const formStatus = document.getElementById("formStatus");
-
   if (contactForm) {
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -341,16 +328,15 @@
       const msg = document.getElementById("senderMsg").value.trim();
 
       const subject = encodeURIComponent(
-        `Portfolio Inquiry from ${name}${org ? ` (${org})` : ""}`
+        `Interview / Offer Inquiry from ${name}${org ? ` (${org})` : ""}`
       );
       const body = encodeURIComponent(
         `Hi Vishwash,\n\n${msg}\n\nBest regards,\n${name}${org ? `\n${org}` : ""}`
       );
 
       if (formStatus) {
-        formStatus.textContent = "Opening your email client with the pre-filled inquiry...";
+        formStatus.textContent = "Opening your email client with the pre-filled message...";
       }
-
       window.location.href = `mailto:Vishudhull2@gmail.com?subject=${subject}&body=${body}`;
     });
   }

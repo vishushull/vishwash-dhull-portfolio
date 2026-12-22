@@ -1,317 +1,261 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vishwash Dhull | Senior AR Executive — UB-04, eCW &amp; TriZetto RCM Portfolio</title>
-  <meta name="description" content="Single-page executive portfolio of Vishwash Dhull — Senior Accounts Receivable (AR) Executive specializing in UB-04 Institutional Billing, eClinicalWorks (eCW), TriZetto Clearinghouse Rejections, Auth &amp; Policy Termination Denials, and Self-Service Benefit Verification." />
+  <title>Vishwash Dhull — Senior AR Executive | UB-04, eCW &amp; TriZetto RCM</title>
+  <meta name="description" content="Vishwash Dhull — Senior Accounts Receivable (AR) Executive specializing in UB-04 Institutional Billing, eClinicalWorks (eCW), TriZetto Clearinghouse Rejections, Auth &amp; Policy Termination Denials, and Self-Service Benefit Verification." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Sticky Single-Page Navigation -->
-  <header class="navbar" id="top">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Vishwash Dhull Home">
-        <span class="brand-badge">
-          <img src="assets/vishwash-dhull.png" alt="Vishwash Dhull" class="brand-avatar" />
-        </span>
-        <span class="brand-wrap">
-          <span class="brand-text">Vishwash Dhull</span>
-          <span class="brand-sub">US Healthcare RCM</span>
-        </span>
+  <!-- Scroll Hairline Progress -->
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-fill" id="scrollProgress"></div>
+  </div>
+
+  <!-- Editorial Minimal Header -->
+  <header class="topbar" id="top">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="mark" aria-label="Vishwash Dhull Home">
+        <img src="assets/vishwash-dhull.png" alt="Vishwash Dhull" class="mark-img" />
+        <div class="mark-copy">
+          <span class="mark-name">VISHWASH DHULL</span>
+          <span class="mark-role">US HEALTHCARE RCM</span>
+        </div>
       </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-        <a href="#manager-brief">Day-1 Value</a>
-        <a href="#ub04-inspector">UB-04 &amp; eCW</a>
-        <a href="#denial-playbook">Denials &amp; TriZetto</a>
+      <nav class="nav" id="navLinks" aria-label="Primary Navigation">
+        <a href="#day1">Day-1 Value</a>
+        <a href="#workbench">RCM Workbench</a>
         <a href="#benefits">Benefits</a>
         <a href="#experience">Experience</a>
-        <a href="#credentials">Stack</a>
-        <a href="#contact">Contact</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Hire Me</a>
       </nav>
 
-      <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch Light / Dark Mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-
-        <a class="btn btn-primary btn-sm nav-resume" href="assets/Vishwash_Dhull_Resume.pdf" download="Vishwash_Dhull_Resume.pdf">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <div class="topbar-actions">
+        <span class="live-chip">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>US Shift Ready</span>
+        </span>
+        <a class="btn-resume" href="assets/Vishwash_Dhull_Resume.pdf" download="Vishwash_Dhull_Resume.pdf">
+          <span>Resume PDF</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>Resume PDF</span>
         </a>
-
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
-          <span></span><span></span><span></span>
+        <button class="burger" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. Hero Section with Executive PNG Portrait -->
+    <!-- 1. Editorial Asymmetrical Split Hero -->
     <section class="hero">
-      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
-      <div class="hero-grid-lines" aria-hidden="true"></div>
-
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="status-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            Senior AR Executive &bull; UB-04, eCW &amp; TriZetto Specialist
+      <div class="wrap hero-layout">
+        <div class="hero-left">
+          <div class="eyebrow-row hero-enter">
+            <span class="mono-tag">RCM / AR SPECIALIST</span>
+            <span class="sep-dot" aria-hidden="true">&bull;</span>
+            <span class="loc-tag">Rohtak, India &rarr; US Operations</span>
           </div>
 
-          <h1>
-            Precision <span class="text-gradient">UB-04 Institutional Billing</span>, TriZetto Rejection Triage &amp; AR Recovery
+          <h1 class="hero-title hero-enter">
+            Recovering Revenue with
+            <em class="serif-accent">Surgical</em> Precision.
           </h1>
 
-          <p class="hero-subtitle">
-            I’m <strong>Vishwash Dhull</strong>, a US Healthcare RCM specialist with 2+ years of hands-on experience running end-to-end institutional billing in <strong>eClinicalWorks (eCW)</strong>, clearing rejections via <strong>TriZetto</strong>, overturning <strong>Auth &amp; Policy Termination denials</strong>, and verifying patient benefits independently across payer portals.
+          <p class="hero-lead hero-enter">
+            I’m <strong>Vishwash Dhull</strong>, a Senior Accounts Receivable (AR) Executive with 2+ years of hands-on US Healthcare RCM execution—direct <strong>UB-04 (837I)</strong> billing in <strong>eClinicalWorks (eCW)</strong>, <strong>TriZetto</strong> rejection resolution, <strong>Auth &amp; Policy Termination</strong> denial recovery, and self-service portal benefit verification.
           </p>
 
-          <div class="hero-cta">
-            <a href="#manager-brief" class="btn btn-primary">
-              <span>Why Hire Vishwash (Day-1 Value)</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- Architectural Spec Ledger (Replaces Generic Boxes) -->
+          <div class="spec-ledger hero-enter">
+            <div class="spec-row">
+              <span class="spec-idx">01 / ROLE</span>
+              <span class="spec-val">Senior Accounts Receivable (AR) Executive — Institutional &amp; ASC</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-idx">02 / STACK</span>
+              <span class="spec-val">eClinicalWorks (eCW) &bull; TriZetto Clearinghouse &bull; WPS &amp; Medicare</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-idx">03 / MASTERY</span>
+              <span class="spec-val">UB-04 Locators &bull; CO-197 Auth &bull; CO-27 Termed &bull; Portal Benefits</span>
+            </div>
+          </div>
+
+          <div class="hero-actions hero-enter">
+            <a href="#workbench" class="btn-solid">
+              <span>Launch RCM Workbench</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a href="assets/Vishwash_Dhull_Resume.pdf" download="Vishwash_Dhull_Resume.pdf" class="btn btn-outline">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-              <span>Download Resume PDF</span>
-            </a>
-            <a href="#contact" class="btn btn-ghost">Offer / Interview Contact</a>
-          </div>
-
-          <div class="hero-meta">
-            <div class="meta-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <span>Rohtak, Haryana, India</span>
-            </div>
-            <div class="meta-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-              <span>HIPAA Compliant &bull; US Shift Ready</span>
-            </div>
+            <a href="#contact" class="btn-line">Direct Interview / Offer</a>
+            <a href="assets/Vishwash_Dhull_Resume.pdf" download="Vishwash_Dhull_Resume.pdf" class="btn-text">Download 1-Page CV &darr;</a>
           </div>
         </div>
 
-        <!-- Executive Snapshot Card with PNG Portrait -->
-        <aside class="hero-card" aria-label="RCM Executive Snapshot">
-          <div class="hero-portrait-frame">
-            <img src="assets/vishwash-dhull.png" alt="Vishwash Dhull — Senior Accounts Receivable Executive" class="hero-portrait" />
-            <span class="portrait-badge">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span>Offer-Ready &bull; US Shift Operations</span>
-            </span>
-          </div>
-
-          <div class="card-header">
-            <div>
-              <h2>Vishwash Dhull</h2>
-              <p>Senior AR Executive &bull; UB-04, eCW &amp; TriZetto</p>
+        <!-- Architectural Portrait Monolith -->
+        <div class="hero-right hero-enter-delayed">
+          <figure class="portrait-monolith">
+            <div class="portrait-canvas">
+              <img src="assets/vishwash-dhull.png" alt="Vishwash Dhull — Senior Accounts Receivable Executive" class="portrait-photo" />
             </div>
-          </div>
-
-          <div class="metrics-grid">
-            <div class="metric-box">
-              <span class="metric-value">2+ Yrs</span>
-              <span class="metric-label">US Healthcare RCM</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-value">eCW + TriZetto</span>
-              <span class="metric-label">837I &amp; Rejections</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-value">UB-04</span>
-              <span class="metric-label">FL 4 / 42 / 67 / 80–81</span>
-            </div>
-            <div class="metric-box">
-              <span class="metric-value">Auth &amp; CO-27</span>
-              <span class="metric-label">Denials &amp; Benefits</span>
-            </div>
-          </div>
-
-          <div class="snapshot-tags">
-            <span class="tag">eClinicalWorks (eCW)</span>
-            <span class="tag">TriZetto</span>
-            <span class="tag">WPS &amp; Medicare</span>
-            <span class="tag">Self-Service Benefits</span>
-            <span class="tag">NCCI Edits</span>
-          </div>
-        </aside>
+            <figcaption class="portrait-caption">
+              <div class="cap-top">
+                <span class="cap-name">Vishwash Dhull</span>
+                <span class="cap-badge">OFFER-READY</span>
+              </div>
+              <div class="cap-metrics">
+                <div>
+                  <span class="m-num">2+ Yrs</span>
+                  <span class="m-lbl">US RCM Experience</span>
+                </div>
+                <div>
+                  <span class="m-num">837I / 835</span>
+                  <span class="m-lbl">eCW &amp; TriZetto</span>
+                </div>
+                <div>
+                  <span class="m-num">60–120+</span>
+                  <span class="m-lbl">Aging Recovery</span>
+                </div>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- 2. End-to-End US Healthcare RCM Lifecycle Pipeline -->
-    <div class="pipeline-strip" aria-label="US Healthcare Revenue Cycle Pipeline">
-      <div class="container">
-        <div class="pipeline-header">
-          <span>Full-Cycle RCM Execution</span>
-          <p>Hands-on operational command across every revenue cycle stage</p>
-        </div>
-        <div class="rcm-pipeline">
-          <div class="pipe-step">
-            <span class="pipe-num">STAGE 01</span>
-            <h3>Benefit Verification</h3>
-            <p>Self-service portal checks for active/term dates, deductible, coinsurance, copay &amp; auth rules.</p>
-          </div>
-          <div class="pipe-step">
-            <span class="pipe-num">STAGE 02</span>
-            <h3>eCW &amp; UB-04 Scrub</h3>
-            <p>Direct 837I creation in eCW; auditing FL 4 TOB, FL 42 Rev Codes, FL 67 ICD-10 &amp; NPIs.</p>
-          </div>
-          <div class="pipe-step">
-            <span class="pipe-num">STAGE 03</span>
-            <h3>TriZetto Rejections</h3>
-            <p>Daily 277CA/999 clearinghouse edit triage and fast resubmission within strict SLAs.</p>
-          </div>
-          <div class="pipe-step">
-            <span class="pipe-num">STAGE 04</span>
-            <h3>AR &amp; Denial Appeals</h3>
-            <p>Overturning Auth (CO-197), Policy Term (CO-27), NCCI/modifier &amp; medical necessity denials.</p>
-          </div>
-          <div class="pipe-step">
-            <span class="pipe-num">STAGE 05</span>
-            <h3>EOB/835 &amp; Aging Control</h3>
-            <p>WPS/Medicare portal remit retrieval, contractual fee audits &amp; 60/90/120+ bucket reduction.</p>
-          </div>
-        </div>
+    <!-- 2. Kinetic RCM Capability Ticker -->
+    <div class="ticker-band" aria-label="Core RCM Capabilities Ticker">
+      <div class="ticker-track">
+        <span>UB-04 INSTITUTIONAL BILLING</span><span class="t-sep">&diams;</span>
+        <span>ECLINICALWORKS (ECW) 837I</span><span class="t-sep">&diams;</span>
+        <span>TRIZETTO 277CA / 999 REJECTIONS</span><span class="t-sep">&diams;</span>
+        <span>AUTH DENIALS (CO-197)</span><span class="t-sep">&diams;</span>
+        <span>POLICY TERMINATION (CO-27)</span><span class="t-sep">&diams;</span>
+        <span>SELF-SERVICE PORTAL BENEFITS</span><span class="t-sep">&diams;</span>
+        <span>WPS &amp; MEDICARE PORTALS</span><span class="t-sep">&diams;</span>
+        <span>NCCI EDITS &amp; MODIFIERS 59 / RT / LT / 73 / 74</span><span class="t-sep">&diams;</span>
+        <!-- Duplicate for seamless loop -->
+        <span>UB-04 INSTITUTIONAL BILLING</span><span class="t-sep">&diams;</span>
+        <span>ECLINICALWORKS (ECW) 837I</span><span class="t-sep">&diams;</span>
+        <span>TRIZETTO 277CA / 999 REJECTIONS</span><span class="t-sep">&diams;</span>
+        <span>AUTH DENIALS (CO-197)</span><span class="t-sep">&diams;</span>
+        <span>POLICY TERMINATION (CO-27)</span><span class="t-sep">&diams;</span>
+        <span>SELF-SERVICE PORTAL BENEFITS</span><span class="t-sep">&diams;</span>
+        <span>WPS &amp; MEDICARE PORTALS</span><span class="t-sep">&diams;</span>
+        <span>NCCI EDITS &amp; MODIFIERS 59 / RT / LT / 73 / 74</span><span class="t-sep">&diams;</span>
       </div>
     </div>
 
-    <!-- 3. For Hiring Managers — Day-1 Readiness & Direct Offer Fast-Track -->
-    <section class="section section-alt" id="manager-brief">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">For Hiring Managers &amp; RCM Operations Leads</span>
-          <h2>Day-1 Production Readiness — Zero Ramp-Up Overhead</h2>
-          <p class="section-desc">
-            Designed for operations leaders looking for a Senior AR Executive who already commands institutional UB-04 billing, eCW, TriZetto queues, complex denials, and independent portal verification.
-          </p>
+    <!-- 3. Editorial Day-1 Value & Manager Fast-Track -->
+    <section class="section" id="day1">
+      <div class="wrap">
+        <div class="section-intro reveal">
+          <span class="section-kicker">01 / FOR HIRING MANAGERS</span>
+          <h2>Zero Ramp-Up Overhead. <em class="serif-accent">Productive</em> From Day One.</h2>
         </div>
 
-        <div class="manager-grid">
-          <div class="manager-card">
-            <h3>What I Deliver From Day One</h3>
-            <ul class="day1-list">
-              <li>
-                <span class="check-pill">&#10003;</span>
-                <div><strong>Direct eCW &amp; UB-04 Ownership:</strong> Ready to create, scrub, and transmit clean 837I institutional claims inside eClinicalWorks (FL 4, 42, 67, 80/81, Value/Condition/Occurrence codes) without hand-holding.</div>
-              </li>
-              <li>
-                <span class="check-pill">&#10003;</span>
-                <div><strong>Same-Day TriZetto Rejection Clearance:</strong> Proven ability to work TriZetto 277CA/999 rejection queues and payer edit reports to prevent claim bottlenecks and cash delays.</div>
-              </li>
-              <li>
-                <span class="check-pill">&#10003;</span>
-                <div><strong>High-Recovery Denial Expertise:</strong> Hands-on resolution of prior authorization denials (CO-197), policy termination denials (CO-27), medical necessity, NCCI edits, surgical modifiers (59, RT/LT, 73/74), and timely filing appeals.</div>
-              </li>
-              <li>
-                <span class="check-pill">&#10003;</span>
-                <div><strong>Independent Portal Benefit Verification:</strong> Self-sufficient across WPS, Medicare, and commercial portals for active/term dates, deductibles, coinsurance, copays, COB, and auth checks.</div>
-              </li>
-            </ul>
+        <div class="day1-split">
+          <div class="day1-ledger reveal">
+            <article class="ledger-item">
+              <span class="ledger-num">01</span>
+              <div>
+                <h3>Direct eClinicalWorks (eCW) &amp; UB-04 Ownership</h3>
+                <p>Generate, scrub, and transmit clean 837I institutional claims inside eCW—auditing FL 4 TOB, FL 42 Revenue Codes, FL 67 ICD-10 pointers, FL 80/81, Value/Condition/Occurrence codes, and Provider NPIs.</p>
+              </div>
+            </article>
+
+            <article class="ledger-item">
+              <span class="ledger-num">02</span>
+              <div>
+                <h3>Same-Day TriZetto Rejection Clearance</h3>
+                <p>Work TriZetto clearinghouse rejection queues (277CA/999) and payer edit reports daily—fixing demographic, subscriber, NPI, and UB-04 locator errors within strict SLA turnarounds.</p>
+              </div>
+            </article>
+
+            <article class="ledger-item">
+              <span class="ledger-num">03</span>
+              <div>
+                <h3>Complex Denial Recovery (Auth &amp; Policy Termination)</h3>
+                <p>Overturn prior authorization denials (CO-197) via approval/DOS/CPT reconciliation and rescue policy termination denials (CO-27) by auditing term dates and uncovering active secondary/COB coverage.</p>
+              </div>
+            </article>
+
+            <article class="ledger-item">
+              <span class="ledger-num">04</span>
+              <div>
+                <h3>Self-Service Portal Benefit &amp; Eligibility Mastery</h3>
+                <p>Independently verify active coverage, deductibles, copays, coinsurance, out-of-pocket limits, and auth rules across WPS, Medicare, and commercial portals without escalation.</p>
+              </div>
+            </article>
           </div>
 
-          <aside class="manager-card highlight">
-            <div>
-              <span class="comp-badge">Direct Hiring Fast-Track</span>
-              <h3>Ready for Immediate Offer Discussion</h3>
-              <p class="section-desc">
-                2+ years of verified US Healthcare RCM experience across surgical centers (GSMC) and institutional UB-04 billing. Ready for US shift operations, strict SLA targets, and immediate onboarding.
+          <aside class="offer-monolith reveal">
+            <div class="offer-top">
+              <span class="mono-tag dark">DIRECT OFFER FAST-TRACK</span>
+              <h3>Ready to Step Directly Into Your AR Queue.</h3>
+              <p>
+                2+ years across high-volume surgical centers (GSMC) and institutional UB-04 workflows. Prepared for US shift operations, strict quality &amp; SLA targets, and immediate onboarding.
               </p>
             </div>
-
-            <div class="offer-actions">
-              <a href="mailto:Vishudhull2@gmail.com?subject=Interview%20%2F%20Offer%20Discussion%20-%20Senior%20AR%20Executive%20(Vishwash%20Dhull)" class="btn btn-primary btn-full">
-                <span>Email for Interview / Offer Letter</span>
+            <div class="offer-cta">
+              <a href="mailto:Vishudhull2@gmail.com?subject=Interview%20%2F%20Offer%20Discussion%20-%20Vishwash%20Dhull" class="btn-solid full">
+                <span>Send Interview / Offer Email</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
               </a>
-              <a href="tel:+918684850069" class="btn btn-outline btn-full">
-                <span>Call +91 86848 50069</span>
-              </a>
-              <a href="assets/Vishwash_Dhull_Resume.pdf" download="Vishwash_Dhull_Resume.pdf" class="btn btn-outline btn-full">
-                <span>Download 1-Page Resume PDF</span>
-              </a>
+              <a href="tel:+918684850069" class="btn-ghost-dark full">Call +91 86848 50069</a>
+              <a href="assets/Vishwash_Dhull_Resume.pdf" download="Vishwash_Dhull_Resume.pdf" class="btn-ghost-dark full">Download 1-Page Resume PDF</a>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- 4. Interactive UB-04, eCW & TriZetto Scrubbing Inspector -->
-    <section class="section" id="ub04-inspector">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Interactive Domain Showcase</span>
-          <h2>UB-04 Form Locator, eCW &amp; TriZetto Scrubbing Checklist</h2>
-          <p class="section-desc">Click any module below to inspect how I audit institutional claims before transmission and clear TriZetto rejections.</p>
-        </div>
-
-        <div class="inspector-shell" data-inspector="ub04">
-          <div class="inspector-tabs" role="tablist" aria-label="UB-04 Form Locator Tabs">
-            <button class="insp-tab active" type="button" data-tab="fl4" role="tab" aria-selected="true">
-              <span class="mono-code">FL 4</span>
-              <span>Type of Bill (TOB)</span>
-            </button>
-            <button class="insp-tab" type="button" data-tab="fl42" role="tab" aria-selected="false">
-              <span class="mono-code">FL 42–47</span>
-              <span>Revenue &amp; HCPCS</span>
-            </button>
-            <button class="insp-tab" type="button" data-tab="fl67" role="tab" aria-selected="false">
-              <span class="mono-code">FL 67</span>
-              <span>ICD-10 &amp; Pointers</span>
-            </button>
-            <button class="insp-tab" type="button" data-tab="fl80" role="tab" aria-selected="false">
-              <span class="mono-code">FL 80/81</span>
-              <span>Remarks &amp; Codes</span>
-            </button>
-            <button class="insp-tab" type="button" data-tab="trizetto" role="tab" aria-selected="false">
-              <span class="mono-code">TriZetto</span>
-              <span>eCW &amp; Rejections</span>
-            </button>
+    <!-- 4. Interactive Dark RCM Command Workbench (Unified UB-04 + TriZetto + Denial Playbook) -->
+    <section class="workbench-section" id="workbench">
+      <div class="wrap">
+        <div class="workbench-head reveal">
+          <div>
+            <span class="section-kicker light">02 / INTERACTIVE RCM WORKBENCH</span>
+            <h2>Inspect My Live Claim, TriZetto &amp; Denial Playbook.</h2>
           </div>
 
-          <div class="inspector-panel" role="tabpanel">
-            <div class="insp-header">
-              <span class="insp-badge" id="inspBadge">UB-04 Form Locator 4</span>
-              <h3 id="inspTitle">Type of Bill (TOB) &amp; Frequency Validation</h3>
+          <div class="mode-switcher" role="tablist" aria-label="Workbench Mode">
+            <button class="mode-btn active" type="button" data-mode="ub04" role="tab" aria-selected="true">UB-04 &amp; eCW Audit</button>
+            <button class="mode-btn" type="button" data-mode="denials" role="tab" aria-selected="false">Denials &amp; TriZetto</button>
+          </div>
+        </div>
+
+        <div class="workbench-grid reveal">
+          <div class="wb-list" id="wbTabs" role="tablist" aria-label="Workbench Modules">
+            <!-- Dynamically populated by script.js -->
+          </div>
+
+          <div class="wb-stage" id="wbStage" role="tabpanel">
+            <div class="wb-stage-top">
+              <span class="wb-code" id="wbCode">UB-04 • FL 4</span>
+              <span class="wb-status">VERIFIED PROTOCOL</span>
             </div>
-            <p class="insp-desc" id="inspDesc">
+            <h3 id="wbTitle">Type of Bill (TOB) &amp; Frequency Validation</h3>
+            <p class="wb-desc" id="wbDesc">
               Verifies facility type, bill classification, and claim frequency digit before 837I submission inside eClinicalWorks (eCW).
             </p>
-            <ul class="insp-checks" id="inspChecks">
+            <ul class="wb-checks" id="wbChecks">
               <li>Confirm 4-digit Type of Bill accurately reflects inpatient, outpatient, or ASC facility setting.</li>
               <li>Apply frequency digits accurately (7 = Replacement/Corrected Claim, 8 = Void/Cancel) during reprocessing.</li>
               <li>Cross-check Statement Covers Period (FL 6) and Discharge Status (FL 17) to eliminate front-end payer edits.</li>
@@ -321,325 +265,171 @@
       </div>
     </section>
 
-    <!-- 5. Interactive Denial & TriZetto Playbook -->
-    <section class="section section-alt" id="denial-playbook">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Denial &amp; Rejection Playbook</span>
-          <h2>How I Resolve Auth Denials, Policy Term Denials &amp; TriZetto Edits</h2>
-          <p class="section-desc">Select a denial or rejection scenario to review my step-by-step investigation and recovery workflow.</p>
-        </div>
-
-        <div class="inspector-shell" data-inspector="denials">
-          <div class="inspector-tabs" role="tablist" aria-label="Denial Resolution Categories">
-            <button class="insp-tab active" type="button" data-tab="auth" role="tab" aria-selected="true">
-              <span class="mono-code">CO-197</span>
-              <span>Authorization Denials</span>
-            </button>
-            <button class="insp-tab" type="button" data-tab="policy" role="tab" aria-selected="false">
-              <span class="mono-code">CO-27</span>
-              <span>Policy Termination</span>
-            </button>
-            <button class="insp-tab" type="button" data-tab="trizettoDenial" role="tab" aria-selected="false">
-              <span class="mono-code">TriZetto</span>
-              <span>Clearinghouse Rejections</span>
-            </button>
-            <button class="insp-tab" type="button" data-tab="benefits" role="tab" aria-selected="false">
-              <span class="mono-code">PORTAL</span>
-              <span>Benefit Verification</span>
-            </button>
-            <button class="insp-tab" type="button" data-tab="appeals" role="tab" aria-selected="false">
-              <span class="mono-code">APPEALS</span>
-              <span>Medical Necessity &amp; EOB</span>
-            </button>
-          </div>
-
-          <div class="inspector-panel" role="tabpanel">
-            <div class="insp-header">
-              <span class="insp-badge" id="denialBadge">CO-197 • Prior Authorization Denials</span>
-              <h3 id="denialTitle">Authorization (Auth) Denial Investigation &amp; Overturn</h3>
-            </div>
-            <p class="insp-desc" id="denialDesc">
-              Structured verification of pre-certification/authorization requirements, approved CPT units, and date spans.
-            </p>
-            <ul class="insp-checks" id="denialChecks">
-              <li>Cross-check approved authorization numbers against billed CPT/HCPCS codes, rendering provider NPI, and Date of Service (DOS).</li>
-              <li>Confirm via payer portals whether the service required prior auth under the patient’s specific plan benefits.</li>
-              <li>Coordinate retro-authorization requests, auth number corrections on UB-04/CMS-1500, or formal appeals with clinical notes.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Self-Service Benefit Verification & Filterable Competencies -->
+    <!-- 5. Self-Service Benefit Verification & Competency Index -->
     <section class="section" id="benefits">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Portal Eligibility &amp; Capabilities</span>
-          <h2>Self-Service Payer Portal Benefit Verification &amp; RCM Matrix</h2>
-          <p class="section-desc">
-            Independently verifying active coverage, cost-sharing, COB, and authorization rules directly through WPS, Medicare, and commercial portals.
-          </p>
+      <div class="wrap">
+        <div class="section-intro reveal">
+          <span class="section-kicker">03 / PORTAL BENEFIT VERIFICATION</span>
+          <h2>Self-Service Payer Portal Verification <em class="serif-accent">Checklist</em></h2>
+          <p class="section-lead">Every eligibility and benefit verification is handled independently across WPS, Medicare, and commercial payer portals before submission or during denial investigation.</p>
         </div>
 
-        <div class="benefit-grid" style="margin-bottom: 42px;">
-          <article class="benefit-card">
-            <span class="comp-badge">01 • Policy Status</span>
+        <div class="benefit-rows reveal">
+          <div class="b-row">
+            <span class="b-idx">01</span>
             <h3>Active, Effective &amp; Term Dates</h3>
-            <p>Verify exact plan effective and policy termination dates against the DOS to catch CO-27 issues early and confirm active group coverage.</p>
-          </article>
-
-          <article class="benefit-card">
-            <span class="comp-badge">02 • Cost Share</span>
+            <p>Validate exact policy effective and termination dates against DOS to prevent CO-27 denials and verify active group coverage.</p>
+          </div>
+          <div class="b-row">
+            <span class="b-idx">02</span>
             <h3>Deductible, Copay &amp; Coinsurance</h3>
-            <p>Audit remaining individual/family deductibles, facility vs. surgical copays, coinsurance percentages, and out-of-pocket maximums met.</p>
-          </article>
-
-          <article class="benefit-card">
-            <span class="comp-badge">03 • Prior Auth Rules</span>
-            <h3>Pre-Certification &amp; Referral Checks</h3>
-            <p>Confirm procedure-level prior authorization and referral requirements by CPT/HCPCS code and place of service before submission or during appeal review.</p>
-          </article>
-
-          <article class="benefit-card">
-            <span class="comp-badge">04 • COB &amp; Secondary</span>
+            <p>Audit remaining individual/family deductibles, facility copays, coinsurance splits, and out-of-pocket maximums met.</p>
+          </div>
+          <div class="b-row">
+            <span class="b-idx">03</span>
+            <h3>Prior Authorization Rules</h3>
+            <p>Confirm procedure-level pre-certification and referral mandates by CPT/HCPCS code and place of service prior to claim release.</p>
+          </div>
+          <div class="b-row">
+            <span class="b-idx">04</span>
             <h3>Coordination of Benefits (COB)</h3>
-            <p>Identify primary vs. secondary/tertiary payer order (including Medicare Secondary Payer rules) to route claims cleanly and recover balances.</p>
-          </article>
-
-          <article class="benefit-card">
-            <span class="comp-badge">05 • Network &amp; Plan</span>
-            <h3>In-Network vs. Out-of-Network</h3>
-            <p>Validate plan type (PPO, HMO, EPO, Medicare MAC/WPS), participating provider status, and facility benefit limitations or exclusions.</p>
-          </article>
-
-          <article class="benefit-card">
-            <span class="comp-badge">06 • Audit Trail</span>
-            <h3>Portal Documentation &amp; eCW Sync</h3>
-            <p>Capture eligibility reference IDs, benefit summaries, and EOB/835 ERA updates to keep eClinicalWorks (eCW) billing and cash posting aligned.</p>
-          </article>
-        </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Filter competencies">
-          <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All Capabilities</button>
-          <button class="filter-btn" type="button" data-filter="institutional" role="tab" aria-selected="false">UB-04 Institutional</button>
-          <button class="filter-btn" type="button" data-filter="ecw" role="tab" aria-selected="false">eCW &amp; TriZetto</button>
-          <button class="filter-btn" type="button" data-filter="denials" role="tab" aria-selected="false">Denials &amp; Appeals</button>
-          <button class="filter-btn" type="button" data-filter="payers" role="tab" aria-selected="false">Benefits &amp; Compliance</button>
-        </div>
-
-        <div class="competency-grid">
-          <article class="comp-card" data-category="institutional">
-            <div class="comp-badge">UB-04 Institutional</div>
-            <h3>UB-04 Form Locator Auditing</h3>
-            <p>Full accuracy review across FL 4 (Type of Bill), FL 42 (Revenue Codes), FL 67 (Diagnosis), FL 80/81, Value, Condition &amp; Occurrence codes, and NPIs.</p>
-          </article>
-
-          <article class="comp-card" data-category="ecw">
-            <div class="comp-badge">eCW &amp; TriZetto</div>
-            <h3>Direct eCW Billing &amp; TriZetto Triage</h3>
-            <p>Creating and scrubbing 837I/837P claims in eClinicalWorks (eCW) and clearing front-end &amp; payer rejections directly via TriZetto clearinghouse queues.</p>
-          </article>
-
-          <article class="comp-card" data-category="denials">
-            <div class="comp-badge">Denials &amp; Appeals</div>
-            <h3>Auth &amp; Policy Termination Recovery</h3>
-            <p>Investigating prior authorization denials (CO-197) and policy termination denials (CO-27) to validate retro-auths, active replacement policies, and COB updates.</p>
-          </article>
-
-          <article class="comp-card" data-category="denials">
-            <div class="comp-badge">Denials &amp; Appeals</div>
-            <h3>NCCI Edits &amp; Surgical Modifiers</h3>
-            <p>Resolving bundling edits and modifier discrepancies (59, RT/LT, 73/74) alongside medical necessity &amp; timely filing appeals with operative notes.</p>
-          </article>
-
-          <article class="comp-card" data-category="payers">
-            <div class="comp-badge">Benefits &amp; Compliance</div>
-            <h3>Self-Service Portal Verification</h3>
-            <p>Independent verification of patient eligibility, deductibles, coinsurance, copays, effective/term dates, and auth rules via WPS, Medicare, and commercial portals.</p>
-          </article>
-
-          <article class="comp-card" data-category="payers">
-            <div class="comp-badge">Benefits &amp; Compliance</div>
-            <h3>EOB/835 ERA, Excel &amp; HIPAA</h3>
-            <p>Contractual fee schedule reconciliation, cash posting support, Excel VLOOKUP/aging trackers (30/60/90/120+ days), and strict HIPAA compliance.</p>
-          </article>
+            <p>Identify primary vs. secondary/tertiary payer order (including Medicare Secondary Payer rules) for clean routing and collection.</p>
+          </div>
+          <div class="b-row">
+            <span class="b-idx">05</span>
+            <h3>Network &amp; Plan Coverage</h3>
+            <p>Verify PPO, HMO, EPO, and Medicare MAC/WPS plan limits, participating provider status, and surgical/facility exclusions.</p>
+          </div>
+          <div class="b-row">
+            <span class="b-idx">06</span>
+            <h3>Audit Trail &amp; eCW Sync</h3>
+            <p>Log portal reference IDs, benefit breakdowns, and 835 ERA/EOB updates directly in eClinicalWorks for seamless cash posting.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. Professional Experience & Real-World RCM Case Scenarios -->
-    <section class="section section-alt" id="experience">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Career Track Record</span>
-          <h2>Professional Experience &amp; RCM Recovery Workflows</h2>
-          <p class="section-desc">Proven execution across institutional UB-04 billing and high-volume surgical center receivables.</p>
-        </div>
+    <!-- 6. Career Experience & Recovery Cases -->
+    <section class="section alt-paper" id="experience">
+      <div class="wrap">
+        <div class="exp-layout">
+          <aside class="exp-sticky reveal">
+            <span class="section-kicker">04 / TRACK RECORD</span>
+            <h2>2+ Years Across <em class="serif-accent">Surgical</em> &amp; Institutional RCM.</h2>
+            <p class="section-lead">
+              Hands-on accountability from high-volume Garden State Medical Centre (GSMC) accounts to direct eCW institutional billing and TriZetto rejection control.
+            </p>
+            <div class="exp-pills">
+              <span>eClinicalWorks (eCW)</span>
+              <span>TriZetto Clearinghouse</span>
+              <span>UB-04 (837I)</span>
+              <span>CMS-1500 (837P)</span>
+              <span>WPS &amp; Medicare</span>
+              <span>NCCI Coding Edits</span>
+              <span>Modifiers 59, RT/LT, 73/74</span>
+              <span>HIPAA Compliance</span>
+            </div>
+          </aside>
 
-        <div class="timeline" style="margin-bottom: 42px;">
-          <article class="timeline-item">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <div>
-                  <h3>Accounts Receivable (AR) Executive — Institutional Billing</h3>
-                  <p class="org">Total RCM Solutions &amp; Innovize Tech Solutions Pvt. Ltd.</p>
-                </div>
-                <span class="date-badge current">June 2026 – Present</span>
+          <div class="exp-stream">
+            <article class="role-block reveal">
+              <div class="role-meta">
+                <span class="role-period active">JUNE 2026 – PRESENT</span>
+                <span class="role-org">Total RCM Solutions &amp; Innovize Tech Solutions Pvt. Ltd.</span>
               </div>
-              <div class="role-pills">
-                <span>eClinicalWorks (eCW)</span>
-                <span>TriZetto Rejections</span>
-                <span>UB-04 (837I)</span>
-                <span>Auth &amp; Policy Term Denials</span>
-                <span>Self-Service Benefits</span>
-                <span>WPS &amp; Medicare</span>
-              </div>
-              <ul class="exp-list">
-                <li><strong>Direct eCW &amp; UB-04 Billing:</strong> Execute direct institutional facility billing within eClinicalWorks (eCW), generating, scrubbing, and transmitting clean UB-04 (837I) claims to US commercial and government payers.</li>
-                <li><strong>UB-04 Claim Accuracy:</strong> Audit and validate critical UB-04 form locators—including Type of Bill (FL 4 TOB), Revenue Codes (FL 42), HCPCS/CPT codes, ICD-10 diagnosis pointers (FL 67), Occurrence/Condition/Value codes, and Attending/Operating Provider NPIs—to prevent front-end rejections.</li>
-                <li><strong>TriZetto Rejection &amp; Edit Resolution:</strong> Monitor clearinghouse and payer edit reports via TriZetto and eCW to identify, correct, and resubmit rejected institutional claims within strict SLA turnaround timelines.</li>
-                <li><strong>Auth &amp; Policy Termination Denials:</strong> Resolve prior authorization (Auth) denials by validating approval/retro-auth criteria and matching CPT/units/DOS, and investigate policy termination (CO-27) denials to verify effective/term dates and identify active secondary or replacement coverage.</li>
-                <li><strong>Self-Service Benefit Verification:</strong> Independently verify patient insurance benefits, active eligibility, deductibles, coinsurance, copays, out-of-pocket limits, and authorization rules directly via payer portals.</li>
-                <li><strong>Payer Portal &amp; Cash Posting:</strong> Retrieve EOBs, 835 remits, and claim status updates from payer portals (including WPS and Medicare) to verify contractual fee schedules, support cash posting, and initiate secondary/tertiary billing.</li>
-                <li><strong>Appeals &amp; Aging Control:</strong> Draft formal appeal packages with supporting clinical documentation and medical records to overturn medical necessity, coding, and timely filing denials while maintaining Excel aging trackers to reduce 60/90/120+ day buckets.</li>
+              <h3>Accounts Receivable (AR) Executive — Institutional Billing</h3>
+              <ul class="role-points">
+                <li><strong>Direct eCW &amp; UB-04 Billing:</strong> Execute direct institutional facility billing inside eClinicalWorks (eCW), generating, scrubbing, and transmitting clean UB-04 (837I) claims to US commercial and government payers.</li>
+                <li><strong>UB-04 Claim Accuracy:</strong> Audit critical UB-04 form locators—FL 4 Type of Bill (TOB), FL 42 Revenue Codes, HCPCS/CPT codes, FL 67 ICD-10 diagnosis pointers, Occurrence/Condition/Value codes, and Provider NPIs.</li>
+                <li><strong>TriZetto Rejection Triage:</strong> Monitor clearinghouse and payer edit reports via TriZetto and eCW to identify, correct, and resubmit rejected claims within strict SLA turnarounds.</li>
+                <li><strong>Auth &amp; Policy Termination Denials:</strong> Resolve prior authorization (CO-197) denials by verifying retro-auth/approval criteria against CPT/units/DOS, and investigate policy termination (CO-27) denials for active secondary/replacement coverage.</li>
+                <li><strong>Self-Service Benefit Verification:</strong> Independently verify active coverage, effective/term dates, deductibles, coinsurance, copays, OOP limits, and authorization rules directly through payer portals.</li>
+                <li><strong>WPS/Medicare Portals, Appeals &amp; Aging:</strong> Retrieve EOBs/835 remits for cash posting and fee schedule audits, draft clinical appeal packages, and maintain Excel aging trackers to reduce 60/90/120+ day buckets.</li>
               </ul>
-            </div>
-          </article>
+            </article>
 
-          <article class="timeline-item">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <div>
-                  <h3>Accounts Receivable (AR) Executive</h3>
-                  <p class="org">AAA Surgery Center &bull; Garden State Medical Centre (GSMC)</p>
-                </div>
-                <span class="date-badge">October 2024 – May 2026</span>
+            <article class="role-block reveal">
+              <div class="role-meta">
+                <span class="role-period">OCTOBER 2024 – MAY 2026</span>
+                <span class="role-org">AAA Surgery Center &bull; Garden State Medical Centre (GSMC)</span>
               </div>
-              <div class="role-pills">
-                <span>Garden State Medical Centre (GSMC)</span>
-                <span>High-Volume ASC AR</span>
-                <span>Modifiers 59, RT/LT, 73/74</span>
-                <span>Surgical Appeals</span>
-                <span>Benefit Verification</span>
-              </div>
-              <ul class="exp-list">
-                <li><strong>High-Volume AR:</strong> Executed comprehensive AR follow-up on high-volume Garden State Medical Centre (GSMC) facility and professional claims, significantly reducing aging balances across 60+ and 90+ day buckets.</li>
-                <li><strong>Payer Follow-Up &amp; Reprocessing:</strong> Contacted US insurance carriers and utilized payer portals to verify benefits, confirm claim adjudication status, resolve policy termination/COB holds, and initiate claim reprocessing or corrected claim submissions.</li>
-                <li><strong>Surgical Appeals &amp; Records:</strong> Coordinated operative notes, medical record requests, and appeal packages for denied surgical and authorization-related claims, ensuring complete documentation prior to payer submission.</li>
-                <li><strong>Cross-Functional Coordination:</strong> Collaborated closely with internal coding and billing teams on client accounts (including GSMC) to rectify NCCI claim edits, modifier discrepancies (59, RT/LT, 73/74), and prior authorization issues.</li>
+              <h3>Accounts Receivable (AR) Executive</h3>
+              <ul class="role-points">
+                <li><strong>High-Volume ASC &amp; GSMC AR:</strong> Executed end-to-end AR follow-up on high-volume Garden State Medical Centre (GSMC) facility and professional claims, significantly lowering 60+ and 90+ day aging balances.</li>
+                <li><strong>Payer Follow-Up &amp; Benefit Checks:</strong> Contacted US insurance carriers and utilized payer portals to verify benefits, resolve policy termination/COB holds, clarify denial reasons, and initiate reprocessing or corrected claims.</li>
+                <li><strong>Surgical Appeals &amp; Coding Coordination:</strong> Coordinated operative notes and medical records for surgical/auth appeals, and partnered with coding teams to fix NCCI edits and modifier discrepancies (59, RT/LT, 73/74).</li>
               </ul>
-            </div>
-          </article>
-        </div>
-
-        <div class="case-grid">
-          <article class="case-card">
-            <div class="case-meta">
-              <span class="comp-badge">Case 01 • TriZetto Clearinghouse</span>
-              <span class="mono-code">837I / 277CA</span>
-            </div>
-            <h3>Clearinghouse Rejection Turnaround via TriZetto &amp; eCW</h3>
-            <p>Institutional UB-04 claims blocked at clearinghouse level due to TOB, diagnosis pointer, subscriber ID, or NPI/Taxonomy mismatches.</p>
-            <ul class="case-steps">
-              <li>Reviewed TriZetto edit queues and 277CA/999 rejection codes daily.</li>
-              <li>Audited UB-04 form locators (FL 4, 42, 67, 76–77) inside eClinicalWorks (eCW).</li>
-              <li>Corrected demographic/coding edits and retransmitted clean 837I claims within SLA.</li>
-            </ul>
-          </article>
-
-          <article class="case-card">
-            <div class="case-meta">
-              <span class="comp-badge">Case 02 • Auth &amp; Policy Term</span>
-              <span class="mono-code">CO-197 / CO-27</span>
-            </div>
-            <h3>Prior Auth &amp; Policy Termination Denial Recovery</h3>
-            <p>Claims denied for missing/mismatched authorizations or inactive subscriber policies on Date of Service.</p>
-            <ul class="case-steps">
-              <li>Verified plan auth rules, effective/term dates, and secondary coverage on payer portals.</li>
-              <li>Validated approved auth DOS, CPT codes, units, and facility NPI against the UB-04.</li>
-              <li>Submitted corrected auths, active-payer rebills, or clinical appeals for payment release.</li>
-            </ul>
-          </article>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. Education & Tech Stack -->
+    <!-- 7. Credentials, Academic Progression & Tech Stack -->
     <section class="section" id="credentials">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Credentials &amp; Toolset</span>
-          <h2>Education, EHR Platforms &amp; Healthcare Standards</h2>
+      <div class="wrap">
+        <div class="section-intro reveal">
+          <span class="section-kicker">05 / CREDENTIALS &amp; CONTINUITY</span>
+          <h2>Education, <em class="serif-accent">Progression</em> &amp; Platform Stack</h2>
         </div>
 
-        <div class="two-col-grid">
-          <div class="info-panel">
-            <h3>Academic Background</h3>
-            <div class="edu-list">
-              <div class="edu-item">
+        <div class="cred-grid">
+          <div class="cred-col reveal">
+            <h3 class="subhead">Academic Background</h3>
+            <div class="edu-ledger">
+              <div class="edu-line">
                 <div>
-                  <h4>Bachelor’s Degree (Pursuing)</h4>
-                  <p>Maharshi Dayanand University (MDU), Rohtak</p>
+                  <strong>Bachelor’s Degree (Pursuing)</strong>
+                  <span>Maharshi Dayanand University (MDU), Rohtak</span>
                 </div>
-                <span class="edu-tag accent">In Progress</span>
+                <span class="edu-pill live">In Progress</span>
               </div>
-              <div class="edu-item">
+              <div class="edu-line">
                 <div>
-                  <h4>Senior Secondary (Class XII)</h4>
-                  <p>Board of School Education Haryana (HBSE)</p>
+                  <strong>Senior Secondary (Class XII)</strong>
+                  <span>Board of School Education Haryana (HBSE)</span>
                 </div>
-                <span class="edu-tag">2020</span>
+                <span class="edu-pill">2020</span>
               </div>
-              <div class="edu-item">
+              <div class="edu-line">
                 <div>
-                  <h4>Secondary (Class X)</h4>
-                  <p>Board of School Education Haryana (HBSE)</p>
+                  <strong>Secondary (Class X)</strong>
+                  <span>Board of School Education Haryana (HBSE)</span>
                 </div>
-                <span class="edu-tag">2017</span>
+                <span class="edu-pill">2017</span>
               </div>
             </div>
 
-            <div class="edu-note">
-              <span class="edu-note-title">Academic Progression &amp; Work Continuity</span>
+            <div class="continuity-box">
+              <span class="cont-kicker">ACADEMIC PROGRESSION &amp; WORK CONTINUITY</span>
               <p>
                 Following Class XII (2020), I stepped in to manage <strong>family business operations (2020–2024)</strong> before transitioning full-time into corporate <strong>US Healthcare RCM (2024–Present)</strong>. I resumed my Bachelor’s degree at MDU Rohtak alongside full-time US shift work—maintaining <strong>uninterrupted work commitment</strong> with zero impact on daily SLA targets or shift schedules.
               </p>
             </div>
           </div>
 
-          <div class="info-panel">
-            <h3>EHR, Clearinghouse &amp; Coding Stack</h3>
-            <div class="stack-group">
-              <h4>EHR, Clearinghouse &amp; Analytics</h4>
-              <div class="chip-wrap">
-                <span class="chip">eClinicalWorks (eCW)</span>
-                <span class="chip">TriZetto Clearinghouse</span>
-                <span class="chip">MS Excel (VLOOKUP &amp; Aging Trackers)</span>
-                <span class="chip">NCCI Coding Edits</span>
-                <span class="chip">MS Office Suite &amp; Win 11 Pro</span>
+          <div class="cred-col reveal">
+            <h3 class="subhead">Platforms, Standards &amp; Readiness</h3>
+            <div class="stack-ledger">
+              <div class="stack-row">
+                <span class="stack-lbl">EHR &amp; Clearinghouse</span>
+                <p>eClinicalWorks (eCW), TriZetto Clearinghouse, 277CA/999 Rejection Queues</p>
               </div>
-            </div>
-            <div class="stack-group">
-              <h4>Claim Forms, Portals &amp; Standards</h4>
-              <div class="chip-wrap">
-                <span class="chip">UB-04 (837I)</span>
-                <span class="chip">CMS-1500 (837P)</span>
-                <span class="chip">EOB / 835 ERA</span>
-                <span class="chip">WPS &amp; Medicare Portals</span>
-                <span class="chip">HIPAA Guidelines</span>
-                <span class="chip">CPT / HCPCS / ICD-10 / Rev Codes</span>
+              <div class="stack-row">
+                <span class="stack-lbl">Payer Portals</span>
+                <p>WPS Medicare MAC, Medicare, Commercial Portals, Self-Service Benefit Verification</p>
               </div>
-            </div>
-            <div class="stack-group">
-              <h4>Languages &amp; Readiness</h4>
-              <div class="chip-wrap">
-                <span class="chip">English (US Payer Communication)</span>
-                <span class="chip">Hindi (Native)</span>
-                <span class="chip">US Shift Operations Ready</span>
+              <div class="stack-row">
+                <span class="stack-lbl">Claim Forms &amp; EDI</span>
+                <p>UB-04 (CMS-1450 / 837I), CMS-1500 (837P), EOB &amp; 835 ERA Reconciliation</p>
+              </div>
+              <div class="stack-row">
+                <span class="stack-lbl">Coding &amp; Analytics</span>
+                <p>NCCI Edits, CPT/HCPCS/ICD-10/Revenue Codes, Modifiers (59, RT/LT, 73/74), MS Excel (VLOOKUP, Pivot Tables, Aging Trackers), HIPAA Guidelines</p>
+              </div>
+              <div class="stack-row">
+                <span class="stack-lbl">Languages &amp; Shifts</span>
+                <p>English (US Payer Communication), Hindi (Native) &bull; US Shift Operations Ready</p>
               </div>
             </div>
           </div>
@@ -647,98 +437,69 @@
       </div>
     </section>
 
-    <!-- 9. Direct Contact & Offer / Interview Inquiry -->
-    <section class="section section-alt" id="contact">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Direct Hiring &amp; Contact</span>
-          <h2>Ready to Join Your RCM Team — Let’s Connect</h2>
-          <p class="section-desc">Reach out directly for Senior AR Executive, UB-04 Institutional Billing, eCW, or TriZetto opportunities.</p>
+    <!-- 8. Editorial Contact & Offer Studio -->
+    <section class="contact-band" id="contact">
+      <div class="wrap">
+        <div class="contact-top reveal">
+          <span class="section-kicker light">06 / DIRECT HIRING &amp; OFFER</span>
+          <h2>Ready from Day One. <em class="serif-accent">Let’s Talk.</em></h2>
         </div>
 
         <div class="contact-grid">
-          <div class="contact-cards">
-            <div class="contact-portrait-card">
-              <img src="assets/vishwash-dhull.png" alt="Vishwash Dhull" class="contact-portrait-thumb" />
+          <div class="contact-left reveal">
+            <div class="contact-person">
+              <img src="assets/vishwash-dhull.png" alt="Vishwash Dhull" class="contact-photo" />
               <div>
                 <h3>Vishwash Dhull</h3>
-                <p class="org">Senior AR Executive &bull; UB-04, eCW &amp; TriZetto</p>
-                <span class="tag">US Shift Ready &bull; Immediate Interview</span>
+                <p>Senior AR Executive &bull; UB-04, eCW &amp; TriZetto</p>
+                <span class="mono-tag dark">Rohtak, Haryana &bull; US Shift Ready</span>
               </div>
             </div>
 
-            <div class="contact-card">
-              <div class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
+            <div class="contact-channels">
+              <div class="channel-row">
+                <div>
+                  <span class="ch-lbl">EMAIL</span>
+                  <a href="mailto:Vishudhull2@gmail.com">Vishudhull2@gmail.com</a>
+                </div>
+                <button class="copy-pill" type="button" data-copy="Vishudhull2@gmail.com">Copy</button>
               </div>
-              <div class="contact-info">
-                <span class="contact-label">Email</span>
-                <a href="mailto:Vishudhull2@gmail.com">Vishudhull2@gmail.com</a>
-              </div>
-              <button class="copy-btn" type="button" data-copy="Vishudhull2@gmail.com" aria-label="Copy email address">Copy</button>
-            </div>
 
-            <div class="contact-card">
-              <div class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                </svg>
+              <div class="channel-row">
+                <div>
+                  <span class="ch-lbl">PHONE</span>
+                  <a href="tel:+918684850069">+91 86848 50069</a>
+                </div>
+                <button class="copy-pill" type="button" data-copy="+91 86848 50069">Copy</button>
               </div>
-              <div class="contact-info">
-                <span class="contact-label">Phone</span>
-                <a href="tel:+918684850069">+91 86848 50069</a>
-              </div>
-              <button class="copy-btn" type="button" data-copy="+91 86848 50069" aria-label="Copy phone number">Copy</button>
-            </div>
 
-            <div class="contact-card">
-              <div class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-              </div>
-              <div class="contact-info">
-                <span class="contact-label">Location</span>
-                <span>Rohtak, Haryana, India</span>
-              </div>
-            </div>
-
-            <div class="contact-card">
-              <div class="contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                </svg>
-              </div>
-              <div class="contact-info">
-                <span class="contact-label">1-Page Resume</span>
-                <a href="assets/Vishwash_Dhull_Resume.pdf" download="Vishwash_Dhull_Resume.pdf">Download Vishwash_Dhull_Resume.pdf</a>
+              <div class="channel-row">
+                <div>
+                  <span class="ch-lbl">1-PAGE RESUME</span>
+                  <a href="assets/Vishwash_Dhull_Resume.pdf" download="Vishwash_Dhull_Resume.pdf">Download Vishwash_Dhull_Resume.pdf &darr;</a>
+                </div>
               </div>
             </div>
           </div>
 
-          <form class="contact-form" id="contactForm">
+          <form class="editorial-form reveal" id="contactForm">
             <h3>Send Interview / Offer Inquiry</h3>
-            <p class="form-note">Pre-fills an email directly to <strong>Vishudhull2@gmail.com</strong> in your mail app.</p>
-            <div class="form-row">
+            <p class="form-sub">Opens your mail client pre-addressed to <strong>Vishudhull2@gmail.com</strong>.</p>
+
+            <div class="field">
               <label for="senderName">Your Name</label>
               <input id="senderName" name="senderName" type="text" placeholder="Hiring Manager / RCM Lead Name" required />
             </div>
-            <div class="form-row">
+            <div class="field">
               <label for="senderOrg">Organization</label>
-              <input id="senderOrg" name="senderOrg" type="text" placeholder="Company / RCM Organization" />
+              <input id="senderOrg" name="senderOrg" type="text" placeholder="Company / Healthcare RCM Organization" />
             </div>
-            <div class="form-row">
+            <div class="field">
               <label for="senderMsg">Message</label>
-              <textarea id="senderMsg" name="senderMsg" rows="4" placeholder="Role details, shift timings, or interview/offer discussion..." required></textarea>
+              <textarea id="senderMsg" name="senderMsg" rows="3" placeholder="Role details, shift timings, or interview/offer discussion..." required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-full">Compose Email to Vishwash</button>
+
+            <button type="submit" class="btn-solid full">Compose Email to Vishwash</button>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -747,13 +508,12 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Vishwash Dhull &bull; Senior AR Executive (UB-04, eCW &amp; TriZetto Specialist).</p>
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year"></span> Vishwash Dhull &bull; Senior AR Executive (UB-04, eCW &amp; TriZetto).</p>
       <div class="footer-links">
-        <a href="#top">Back to Top</a>
-        <a href="#manager-brief">Day-1 Value</a>
-        <a href="#ub04-inspector">UB-04 &amp; eCW</a>
-        <a href="#denial-playbook">Denials</a>
+        <a href="#top">Top</a>
+        <a href="#day1">Day-1 Value</a>
+        <a href="#workbench">Workbench</a>
         <a href="#experience">Experience</a>
         <a href="assets/Vishwash_Dhull_Resume.pdf" download="Vishwash_Dhull_Resume.pdf">Resume PDF</a>
       </div>
