@@ -1,4 +1,4 @@
-// Vishwash Dhull — Midnight Aubergine Bento Glassmorphism Interactivity
+// Vishwash Dhull — Recruiter Template Portfolio Interactivity
 
 (function () {
   const yearEl = document.getElementById("year");
@@ -22,16 +22,7 @@
     });
   }
 
-  // Interactive Bento Spotlight Cursor Follow
-  document.querySelectorAll(".bento-tile").forEach((tile) => {
-    tile.addEventListener("pointermove", (e) => {
-      const rect = tile.getBoundingClientRect();
-      tile.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      tile.style.setProperty("--my", `${e.clientY - rect.top}px`);
-    });
-  });
-
-  // Unified RCM Command Workbench Data (UB-04 & eCW + Denials & TriZetto)
+  // Playbook Data
   const workbenchData = {
     ub04: [
       {
@@ -235,54 +226,28 @@
   renderWorkbenchTabs();
   renderWorkbenchStage(false);
 
-  // Scroll Progress Bar & Active Nav Highlight
-  const progressBar = document.getElementById("scrollProgress");
-  const sections = document.querySelectorAll("main section[id]");
-  const navAnchors = document.querySelectorAll(".nav a[href^='#']");
-
-  const handleScroll = () => {
-    if (progressBar) {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
-      progressBar.style.width = `${pct.toFixed(1)}%`;
-    }
-
-    if (sections.length && navAnchors.length) {
-      let currentId = "";
-      const pos = window.scrollY + 140;
-      sections.forEach((sec) => {
-        if (pos >= sec.offsetTop) {
-          currentId = sec.getAttribute("id");
-        }
-      });
-      navAnchors.forEach((a) => {
-        a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
-      });
-    }
-  };
-
-  window.addEventListener("scroll", handleScroll, { passive: true });
-  handleScroll();
-
-  // Staggered Scroll Reveal
-  const staggerSelectors = [
-    ".day1-bento .feature-tile",
-    ".benefit-bento .b-card",
-    ".exp-stream .role-block"
-  ];
-  staggerSelectors.forEach((sel) => {
-    document.querySelectorAll(sel).forEach((el, idx) => {
-      el.style.setProperty("--delay", `${Math.min(idx, 5) * 65}ms`);
+  // Animate Skill Progress Bars on Scroll
+  const skillFills = document.querySelectorAll(".skill-fill");
+  const animateSkills = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    skillFills.forEach((bar) => {
+      const rect = bar.getBoundingClientRect();
+      if (rect.top < vh + 40 && bar.style.width === "") {
+        bar.style.width = bar.getAttribute("data-width") || "90%";
+      }
     });
-  });
+  };
+  window.addEventListener("scroll", animateSkills, { passive: true });
+  animateSkills();
 
+  // Scroll-Reveal + Active Nav Highlight
   const revealEls = document.querySelectorAll(".reveal");
   const revealVisible = () => {
     const vh = window.innerHeight || document.documentElement.clientHeight;
     revealEls.forEach((el) => {
       if (!el.classList.contains("in-view")) {
         const rect = el.getBoundingClientRect();
-        if (rect.top < vh - 20) {
+        if (rect.top < vh - 10) {
           el.classList.add("in-view");
         }
       }
@@ -299,7 +264,7 @@
           }
         });
       },
-      { threshold: 0.04, rootMargin: "0px 0px -10px 0px" }
+      { threshold: 0.04 }
     );
     revealEls.forEach((el) => obs.observe(el));
     window.addEventListener("scroll", revealVisible, { passive: true });
@@ -308,8 +273,25 @@
     revealEls.forEach((el) => el.classList.add("in-view"));
   }
 
-  // Copy Email / Phone Buttons
-  document.querySelectorAll(".copy-pill").forEach((btn) => {
+  const sections = document.querySelectorAll("main section[id]");
+  const navAnchors = document.querySelectorAll(".nav-links a[href^='#']");
+  window.addEventListener(
+    "scroll",
+    () => {
+      let currentId = "";
+      const pos = window.scrollY + 140;
+      sections.forEach((sec) => {
+        if (pos >= sec.offsetTop) currentId = sec.getAttribute("id");
+      });
+      navAnchors.forEach((a) => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
+      });
+    },
+    { passive: true }
+  );
+
+  // Copy Buttons
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const val = btn.getAttribute("data-copy");
       if (!val) return;
@@ -344,7 +326,7 @@
       );
 
       if (formStatus) {
-        formStatus.textContent = "Opening your email client with the pre-filled message...";
+        formStatus.textContent = "Opening your email client with the pre-filled inquiry...";
       }
       window.location.href = `mailto:Vishudhull2@gmail.com?subject=${subject}&body=${body}`;
     });
