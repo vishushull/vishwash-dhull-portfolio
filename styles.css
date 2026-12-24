@@ -86,8 +86,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
+  background: var(--white);
   border-bottom: 1px solid var(--border);
 }
 
@@ -250,7 +249,7 @@ a {
    ========================================================================== */
 
 .hero-banner {
-  background: linear-gradient(135deg, #172554 0%, #1e40af 55%, #2563eb 100%);
+  background: var(--blue-dark);
   color: #ffffff;
   padding: 58px 0 84px;
 }
@@ -528,7 +527,7 @@ a {
   height: 100%;
   width: 0%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #1e40af, #3b82f6);
+  background: var(--blue);
   transition: width 0.9s var(--ease);
 }
 
