@@ -1,4 +1,4 @@
-// Vishwash Dhull — Swiss-Editorial RCM Portfolio Interactivity
+// Vishwash Dhull — Midnight Aubergine Bento Glassmorphism Interactivity
 
 (function () {
   const yearEl = document.getElementById("year");
@@ -21,6 +21,15 @@
       });
     });
   }
+
+  // Interactive Bento Spotlight Cursor Follow
+  document.querySelectorAll(".bento-tile").forEach((tile) => {
+    tile.addEventListener("pointermove", (e) => {
+      const rect = tile.getBoundingClientRect();
+      tile.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      tile.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  });
 
   // Unified RCM Command Workbench Data (UB-04 & eCW + Denials & TriZetto)
   const workbenchData = {
@@ -136,14 +145,14 @@
         ]
       },
       {
-        idx: "APPEALS",
-        label: "Medical Necessity & EOB",
-        code: "CO-50 / CO-29 • APPEALS & 835",
-        title: "Clinical Appeals, NCCI Edits & Contractual Variance",
-        desc: "Prepares appeal packages with operative notes and audits payer remittance against contractual allowables.",
+        idx: "PAYMENT",
+        label: "All Claim Payment Denials",
+        code: "EOB / 835 • PAYMENT DENIALS",
+        title: "End-to-End Claim Payment Denials, Appeals & NCCI Edits",
+        desc: "Handles every denial surfaced during claim payment & remittance posting to recover underpaid or denied revenue.",
         checks: [
-          "Compile operative notes, medical records, and proof of timely filing (clearinghouse logs) for formal payer appeals.",
-          "Audit EOB/835 ERA payments against contractual allowables to dispute underpayments and improper NCCI bundling.",
+          "Audit EOB/835 ERA payments against contractual allowables to resolve underpayments, CO-45, and NCCI bundling edits.",
+          "Compile operative notes, medical records, and clearinghouse proof of timely filing for formal payer appeals.",
           "Maintain Excel VLOOKUP & aging trackers to drive down 60/90/120+ day AR balances."
         ]
       }
@@ -257,13 +266,13 @@
 
   // Staggered Scroll Reveal
   const staggerSelectors = [
-    ".day1-ledger .ledger-item",
-    ".benefit-rows .b-row",
+    ".day1-bento .feature-tile",
+    ".benefit-bento .b-card",
     ".exp-stream .role-block"
   ];
   staggerSelectors.forEach((sel) => {
     document.querySelectorAll(sel).forEach((el, idx) => {
-      el.style.setProperty("--delay", `${Math.min(idx, 4) * 65}ms`);
+      el.style.setProperty("--delay", `${Math.min(idx, 5) * 65}ms`);
     });
   });
 
