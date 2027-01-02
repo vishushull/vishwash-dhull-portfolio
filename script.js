@@ -1,10 +1,24 @@
-// Vishwash Dhull — Recruiter Template Portfolio Interactivity
+// Vishwash Dhull — Modern Porcelain, Obsidian & Emerald Portfolio Interactivity
 
 (function () {
   const yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
+
+  // Social Profile Links (WhatsApp & Instagram)
+  const SOCIAL_LINKS = {
+    whatsapp:
+      "https://wa.me/918684850069?text=Hi%20Vishwash%2C%20I%20reviewed%20your%20US%20Healthcare%20RCM%20portfolio%20and%20would%20like%20to%20connect.",
+    instagram: "https://www.instagram.com/_mr.dhull_/"
+  };
+
+  document.querySelectorAll("[data-social]").forEach((el) => {
+    const key = el.getAttribute("data-social");
+    if (SOCIAL_LINKS[key]) {
+      el.setAttribute("href", SOCIAL_LINKS[key]);
+    }
+  });
 
   // Mobile Menu Drawer
   const menuToggle = document.getElementById("menuToggle");
@@ -22,7 +36,7 @@
     });
   }
 
-  // Playbook Data
+  // Interactive RCM Workbench Data
   const workbenchData = {
     ub04: [
       {
@@ -226,13 +240,13 @@
   renderWorkbenchTabs();
   renderWorkbenchStage(false);
 
-  // Animate Skill Progress Bars on Scroll
-  const skillFills = document.querySelectorAll(".skill-fill");
+  // Skill Bar Animation
+  const skillFills = document.querySelectorAll(".s-fill");
   const animateSkills = () => {
     const vh = window.innerHeight || document.documentElement.clientHeight;
     skillFills.forEach((bar) => {
       const rect = bar.getBoundingClientRect();
-      if (rect.top < vh + 40 && bar.style.width === "") {
+      if (rect.top < vh + 60 && bar.style.width === "") {
         bar.style.width = bar.getAttribute("data-width") || "90%";
       }
     });
@@ -240,7 +254,7 @@
   window.addEventListener("scroll", animateSkills, { passive: true });
   animateSkills();
 
-  // Scroll-Reveal + Active Nav Highlight
+  // Scroll Reveal + Active Nav Highlight
   const revealEls = document.querySelectorAll(".reveal");
   const revealVisible = () => {
     const vh = window.innerHeight || document.documentElement.clientHeight;
@@ -274,7 +288,7 @@
   }
 
   const sections = document.querySelectorAll("main section[id]");
-  const navAnchors = document.querySelectorAll(".nav-links a[href^='#']");
+  const navAnchors = document.querySelectorAll(".nav a[href^='#']");
   window.addEventListener(
     "scroll",
     () => {
@@ -332,26 +346,12 @@
     });
   }
 
-  // Social Profile Configuration (Update handles/URLs below anytime)
-  const SOCIAL_LINKS = {
-    whatsapp: "https://wa.me/918684850069?text=Hi%20Vishwash%2C%20I%20reviewed%20your%20US%20Healthcare%20RCM%20portfolio%20and%20would%20like%20to%20connect.",
-    linkedin: "https://www.linkedin.com/in/vishwash-dhull",
-    instagram: "https://www.instagram.com/_mr.dhull_/",
-    facebook: "https://www.facebook.com/vishwash.dhull"
-  };
-
-  document.querySelectorAll("[data-social]").forEach((el) => {
-    const key = el.getAttribute("data-social");
-    if (SOCIAL_LINKS[key]) {
-      el.setAttribute("href", SOCIAL_LINKS[key]);
-    }
-  });
-
   // Interactive Portfolio Chat Widget
   const chatWidget = document.getElementById("chatWidget");
   const chatFab = document.getElementById("chatFab");
   const chatClose = document.getElementById("chatClose");
   const openChatInline = document.getElementById("openChatInline");
+  const openChatHero = document.getElementById("openChatHero");
   const chatMessages = document.getElementById("chatMessages");
   const chatForm = document.getElementById("chatForm");
   const chatInput = document.getElementById("chatInput");
@@ -372,12 +372,9 @@
       setChatOpen(!isOpen);
     });
   }
-  if (chatClose) {
-    chatClose.addEventListener("click", () => setChatOpen(false));
-  }
-  if (openChatInline) {
-    openChatInline.addEventListener("click", () => setChatOpen(true));
-  }
+  if (chatClose) chatClose.addEventListener("click", () => setChatOpen(false));
+  if (openChatInline) openChatInline.addEventListener("click", () => setChatOpen(true));
+  if (openChatHero) openChatHero.addEventListener("click", () => setChatOpen(true));
 
   function appendChatMessage(sender, text, handoffMessage) {
     if (!chatMessages) return;
