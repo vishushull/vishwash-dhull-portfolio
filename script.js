@@ -336,7 +336,7 @@
   const SOCIAL_LINKS = {
     whatsapp: "https://wa.me/918684850069?text=Hi%20Vishwash%2C%20I%20reviewed%20your%20US%20Healthcare%20RCM%20portfolio%20and%20would%20like%20to%20connect.",
     linkedin: "https://www.linkedin.com/in/vishwash-dhull",
-    instagram: "https://www.instagram.com/vishwash_dhull",
+    instagram: "https://www.instagram.com/_mr.dhull_/",
     facebook: "https://www.facebook.com/vishwash.dhull"
   };
 
