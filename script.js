@@ -331,4 +331,134 @@
       window.location.href = `mailto:Vishudhull2@gmail.com?subject=${subject}&body=${body}`;
     });
   }
+
+  // Social Profile Configuration (Update handles/URLs below anytime)
+  const SOCIAL_LINKS = {
+    whatsapp: "https://wa.me/918684850069?text=Hi%20Vishwash%2C%20I%20reviewed%20your%20US%20Healthcare%20RCM%20portfolio%20and%20would%20like%20to%20connect.",
+    linkedin: "https://www.linkedin.com/in/vishwash-dhull",
+    instagram: "https://www.instagram.com/vishwash_dhull",
+    facebook: "https://www.facebook.com/vishwash.dhull"
+  };
+
+  document.querySelectorAll("[data-social]").forEach((el) => {
+    const key = el.getAttribute("data-social");
+    if (SOCIAL_LINKS[key]) {
+      el.setAttribute("href", SOCIAL_LINKS[key]);
+    }
+  });
+
+  // Interactive Portfolio Chat Widget
+  const chatWidget = document.getElementById("chatWidget");
+  const chatFab = document.getElementById("chatFab");
+  const chatClose = document.getElementById("chatClose");
+  const openChatInline = document.getElementById("openChatInline");
+  const chatMessages = document.getElementById("chatMessages");
+  const chatForm = document.getElementById("chatForm");
+  const chatInput = document.getElementById("chatInput");
+
+  function setChatOpen(open) {
+    if (!chatWidget || !chatFab) return;
+    chatWidget.classList.toggle("open", open);
+    chatWidget.setAttribute("aria-hidden", String(!open));
+    chatFab.setAttribute("aria-expanded", String(open));
+    if (open && chatInput) {
+      setTimeout(() => chatInput.focus(), 100);
+    }
+  }
+
+  if (chatFab) {
+    chatFab.addEventListener("click", () => {
+      const isOpen = chatWidget && chatWidget.classList.contains("open");
+      setChatOpen(!isOpen);
+    });
+  }
+  if (chatClose) {
+    chatClose.addEventListener("click", () => setChatOpen(false));
+  }
+  if (openChatInline) {
+    openChatInline.addEventListener("click", () => setChatOpen(true));
+  }
+
+  function appendChatMessage(sender, text, handoffMessage) {
+    if (!chatMessages) return;
+    const msgDiv = document.createElement("div");
+    msgDiv.className = `chat-msg ${sender}`;
+
+    const p = document.createElement("p");
+    p.textContent = text;
+    msgDiv.appendChild(p);
+
+    if (handoffMessage) {
+      const actions = document.createElement("div");
+      actions.className = "chat-handoff";
+
+      const wa = document.createElement("a");
+      wa.href = `https://wa.me/918684850069?text=${encodeURIComponent(handoffMessage)}`;
+      wa.target = "_blank";
+      wa.rel = "noopener noreferrer";
+      wa.textContent = "Continue on WhatsApp";
+
+      const em = document.createElement("a");
+      em.className = "email-link";
+      em.href = `mailto:Vishudhull2@gmail.com?subject=${encodeURIComponent("Portfolio Chat Message")}&body=${encodeURIComponent(handoffMessage)}`;
+      em.textContent = "Send via Email";
+
+      actions.appendChild(wa);
+      actions.appendChild(em);
+      msgDiv.appendChild(actions);
+    }
+
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  const quickReplies = {
+    skills: {
+      q: "Tell me about your eCW & TriZetto skills.",
+      a: "I execute direct UB-04 (837I) institutional billing in eClinicalWorks (eCW), audit form locators (FL 4, 42, 67, 80/81), and resolve 277CA/999 clearinghouse rejections via TriZetto within strict SLAs.",
+      handoff: "Hi Vishwash, I'd like to discuss an eCW / TriZetto RCM opportunity."
+    },
+    denials: {
+      q: "What denials do you handle?",
+      a: "At Total RCM Solutions, I handle all claim payment denials including prior authorization (CO-197), policy termination (CO-27), contractual underpayments, NCCI edits, timely filing, plus self-service portal benefit checks.",
+      handoff: "Hi Vishwash, we have an opening focused on RCM denials and AR follow-up."
+    },
+    availability: {
+      q: "What are your shift & interview details?",
+      a: "I am based in Rohtak, Haryana, ready for US shift operations, and available for immediate interviews. Reach me at +91 86848 50069 or Vishudhull2@gmail.com.",
+      handoff: "Hi Vishwash, are you available for a quick interview?"
+    },
+    whatsapp: {
+      q: "I want to chat on WhatsApp.",
+      a: "Click below to start a live WhatsApp chat directly with me (+91 86848 50069).",
+      handoff: "Hi Vishwash, I saw your RCM portfolio and want to connect regarding an opportunity."
+    }
+  };
+
+  document.querySelectorAll(".quick-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const key = chip.getAttribute("data-q");
+      const item = quickReplies[key];
+      if (!item) return;
+      appendChatMessage("user", item.q);
+      setTimeout(() => appendChatMessage("bot", item.a, item.handoff), 180);
+    });
+  });
+
+  if (chatForm && chatInput) {
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      appendChatMessage("user", text);
+      chatInput.value = "";
+      setTimeout(() => {
+        appendChatMessage(
+          "bot",
+          "Thanks for reaching out! Send this message directly to Vishwash on WhatsApp or Email using the buttons below:",
+          text
+        );
+      }, 220);
+    });
+  }
 })();

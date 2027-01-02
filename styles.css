@@ -1010,3 +1010,340 @@ a {
     width: auto;
   }
 }
+
+/* ==========================================================================
+   Social Connect Pills, Grid & Solid Flat Chat Widget
+   ========================================================================== */
+
+.banner-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 0.81rem;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.social-pill svg {
+  width: 15px;
+  height: 15px;
+}
+
+.social-pill:hover {
+  background: #ffffff;
+  color: var(--blue-dark);
+  transform: translateY(-1px);
+}
+
+.social-connect-block {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.social-heading {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.social-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--gray-bg);
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.social-tile:hover {
+  background: var(--white);
+  transform: translateY(-2px);
+}
+
+.social-tile svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.social-tile strong {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.2;
+}
+
+.social-tile span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.social-tile.whatsapp svg { color: #16a34a; }
+.social-tile.whatsapp:hover { border-color: #16a34a; }
+.social-tile.linkedin svg { color: #0a66c2; }
+.social-tile.linkedin:hover { border-color: #0a66c2; }
+.social-tile.instagram svg { color: #e11d48; }
+.social-tile.instagram:hover { border-color: #e11d48; }
+.social-tile.facebook svg { color: #1877f2; }
+.social-tile.facebook:hover { border-color: #1877f2; }
+
+/* Floating Chat Widget (Solid Flat White + Royal Blue) */
+.chat-launcher-wrap {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.chat-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  border: none;
+  background: var(--blue-dark);
+  color: #ffffff;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.24);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.chat-fab svg {
+  width: 18px;
+  height: 18px;
+}
+
+.chat-fab:hover {
+  background: var(--blue);
+  transform: translateY(-2px);
+}
+
+.chat-widget {
+  display: none;
+  width: min(360px, calc(100vw - 32px));
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(17, 24, 39, 0.18);
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.chat-widget.open {
+  display: flex;
+}
+
+.chat-header {
+  background: var(--blue-dark);
+  color: #ffffff;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-header-user img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  background: #ffffff;
+}
+
+.chat-header-user strong {
+  display: block;
+  font-size: 0.94rem;
+  line-height: 1.15;
+}
+
+.chat-header-user span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: #dbeafe;
+}
+
+.chat-close {
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chat-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.chat-messages {
+  padding: 14px;
+  background: var(--gray-bg);
+  max-height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-msg {
+  max-width: 88%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.chat-msg.bot {
+  align-self: flex-start;
+  background: var(--white);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.chat-msg.user {
+  align-self: flex-end;
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.chat-handoff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.chat-handoff a {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.chat-handoff a.email-link {
+  background: var(--blue-dark);
+}
+
+.chat-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+}
+
+.quick-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--gray-bg);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quick-chip:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.chat-input-bar {
+  display: flex;
+  border-top: 1px solid var(--border);
+  background: var(--white);
+}
+
+.chat-input-bar input {
+  flex: 1;
+  border: none;
+  padding: 11px 12px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  color: var(--text);
+  background: transparent;
+}
+
+.chat-input-bar input:focus {
+  outline: none;
+}
+
+.chat-input-bar button {
+  border: none;
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.84rem;
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+.chat-input-bar button:hover {
+  background: var(--blue-dark);
+}
+
+@media (max-width: 980px) {
+  .banner-socials {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .social-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chat-launcher-wrap {
+    right: 14px;
+    bottom: 14px;
+  }
+}
